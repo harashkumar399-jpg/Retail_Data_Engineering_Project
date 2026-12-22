@@ -21,3 +21,7 @@
 ## 🏗️ Project Architecture
 
 ![Project Architecture](images/project_architecture.png)
+
+## 🗂️ Tables Schema
+
+![Tables Schema](images/tables_schema.png)
