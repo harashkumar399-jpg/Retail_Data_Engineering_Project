@@ -17,3 +17,7 @@
 - Built a **retail analytics platform** on Databricks using **Medallion Architecture** (Bronze → Silver → Gold).
 - Integrated **Salesforce, PostgreSQL, and cloud storage data**.
 - Created retail **dashboards** and a **Databricks Genie AI interface** for self-service insights.
+
+## 🏗️ Project Architecture
+
+![Project Architecture](images/project_architecture.png)
