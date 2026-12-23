@@ -1,0 +1,33 @@
+{
+  "id": "7311b9c2-8212-4eb2-8b68-788548a0e8c3",
+  "pipeline_type": "MANAGED_INGESTION",
+  "name": "salesforce-soruce-to-bronze",
+  "ingestion_definition": {
+    "connection_name": "salesforce_source_to_bronze",
+    "objects": [
+      {
+        "table": {
+          "source_schema": "objects",
+          "source_table": "Account",
+          "destination_catalog": "retail_q",
+          "destination_schema": "salesforce_bronze",
+          "table_configuration": {
+            "scd_type": "SCD_TYPE_2"
+          }
+        }
+      },
+      {
+        "table": {
+          "source_schema": "objects",
+          "source_table": "Opportunity",
+          "destination_catalog": "retail_q",
+          "destination_schema": "salesforce_bronze"
+        }
+      }
+    ],
+    "source_type": "SALESFORCE"
+  },
+  "schema": "salesforce_bronze",
+  "channel": "CURRENT",
+  "catalog": "retail_q"
+}
