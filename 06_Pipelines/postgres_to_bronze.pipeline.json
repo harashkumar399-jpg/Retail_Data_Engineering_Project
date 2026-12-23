@@ -1,0 +1,51 @@
+{
+  "id": "e6dfddee-60a1-42a1-9623-b238af83812b",
+  "pipeline_type": "MANAGED_INGESTION",
+  "name": "postgres_to_bronze",
+  "ingestion_definition": {
+    "connection_name": "retail-neo-postgres",
+    "objects": [
+      {
+        "table": {
+          "source_catalog": "neondb",
+          "source_schema": "public",
+          "source_table": "inventory",
+          "destination_catalog": "retail_q",
+          "destination_schema": "postgres_bronze",
+          "table_configuration": {
+            "primary_keys": ["inventory_id"],
+            "query_based_connector_config": {
+              "cursor_columns": ["last_stock_update"]
+            }
+          }
+        }
+      },
+      {
+        "table": {
+          "source_catalog": "neondb",
+          "source_schema": "public",
+          "source_table": "product_catalog",
+          "destination_catalog": "retail_q",
+          "destination_schema": "postgres_bronze",
+          "table_configuration": {
+            "scd_type": "SCD_TYPE_2",
+            "primary_keys": ["product_id"],
+            "query_based_connector_config": {
+              "cursor_columns": ["updated_at"]
+            }
+          }
+        }
+      }
+    ],
+    "source_type": "POSTGRESQL"
+  },
+  "schema": "postgres_bronze",
+  "channel": "PREVIEW",
+  "catalog": "retail_q",
+  "notifications": [
+    {
+      "email_recipients": ["harashkumar399@gmail.com"],
+      "alerts": ["on-update-fatal-failure"]
+    }
+  ]
+}
