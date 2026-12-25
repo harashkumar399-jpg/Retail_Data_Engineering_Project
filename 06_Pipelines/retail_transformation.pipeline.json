@@ -1,0 +1,20 @@
+{
+  "id": "0171ff4b-dbc4-43aa-aee4-9df94af357c1",
+  "pipeline_type": "WORKSPACE",
+  "name": "retail_transformation",
+  "libraries": [
+    {
+      "glob": {
+        "include": "/Workspace/Users/harashkumar399@gmail.com/retail_transformation/bronze_to_silver/**"
+      }
+    }
+  ],
+  "schema": "default",
+  "catalog": "workspace",
+  "continuous": false,
+  "development": false,
+  "photon": true,
+  "channel": "CURRENT",
+  "serverless": true,
+  "root_path": "/Workspace/Users/harashkumar399@gmail.com/retail_transformation"
+}
